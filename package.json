@@ -53,7 +53,7 @@
     "@types/node": "^24.0.0",
     "@vue/test-utils": "^2.5.1",
     "@vueuse/core": "^15.0.0",
-    "changesets-release": "^2.1.1",
+    "changesets-release": "^2.4.1",
     "happy-dom": "^21.0.4",
     "nuxt": "~4.6.2",
     "oxfmt": "^0.78.0",
