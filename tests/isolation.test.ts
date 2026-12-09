@@ -49,6 +49,10 @@ it("mounts components and composables inside the root set for the environment", 
   expectPassed(await runFixture("mount"))
 })
 
+it("runs route middleware without navigating", async () => {
+  expectPassed(await runFixture("route-middleware"))
+})
+
 it("binds state to the environment window and supports files with other environments", async () => {
   expectPassed(await runFixture("environments"))
 })

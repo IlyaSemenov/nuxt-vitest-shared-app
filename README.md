@@ -388,6 +388,32 @@ it("increments the counter", async () => {
 Such a navigation waits for `setTimeout`, so it never finishes under `vi.useFakeTimers()`.
 If the current route may differ, e.g. because the index page redirects and the route baseline is not `/`, pass `route: false` or enable fake timers after mounting.
 
+### `runRouteMiddleware(path, options?)`
+
+```ts
+runRouteMiddleware(path: string, options?: { from?: string }): Promise<RouteMiddlewareResult>
+```
+
+Test route middleware for the route that `path` resolves to, without navigating:
+
+```ts
+import { runRouteMiddleware } from "nuxt-vitest-shared-app"
+import { expect, it } from "vitest"
+
+it("sends guests from the admin pages to the login page", async () => {
+  expect(await runRouteMiddleware("/admin/members")).toBe("/login")
+})
+```
+
+- It runs global middleware, then the named and inline middleware of every page that `path` matches, from the parent page to the nested one, as the Nuxt router does; `appMiddleware` route rules add or skip named middleware.
+- It stops at the first middleware that redirects or aborts and resolves to its result: the target passed to `navigateTo`, a location with `replace: true` from `navigateTo(target, { replace: true })`, or `false` from `abortNavigation()`.
+  It resolves to `undefined` when the navigation would proceed.
+- Do not stub `navigateTo` for in-app redirects: inside the middleware, `navigateTo` returns the location instead of navigating, as in a real navigation.
+  Stub `navigateTo` with [`overrideNuxtImport`](#overridenuxtimportname-implementation) when the middleware uses `external: true` or the `open` option.
+- It rejects with the error that a middleware throws or passes to `abortNavigation(error)`, converted to a Nuxt error.
+- The navigation starts from the current route; pass `from` to start it from another path.
+- Do not overlap a call with another call or a navigation: await each before starting the next.
+
 ### `stubVisibleIntersectionObserver()`
 
 ```ts

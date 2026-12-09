@@ -7,6 +7,11 @@ export {
   type MountNuxtComponentOptions,
 } from "./helpers/mount"
 export {
+  runRouteMiddleware,
+  type RouteMiddlewareResult,
+  type RunRouteMiddlewareOptions,
+} from "./helpers/route-middleware"
+export {
   overridableNuxtImport,
   overrideNuxtImport,
   overrideNuxtRoute,

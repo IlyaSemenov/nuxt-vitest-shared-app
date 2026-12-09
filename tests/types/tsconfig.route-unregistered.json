@@ -1,5 +1,5 @@
 {
   "extends": "../tsconfig.json",
-  "include": ["route-unregistered.type-test.ts"],
+  "include": ["route-unregistered.type-test.ts", "../../src/*.d.ts"],
   "exclude": []
 }

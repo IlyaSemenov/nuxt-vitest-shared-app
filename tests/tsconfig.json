@@ -6,6 +6,6 @@
       "nuxt-vitest-shared-app/config": ["../src/config.ts"]
     }
   },
-  "include": ["*.ts", "helpers/**/*.ts", "types/**/*.ts", "../vitest.config.ts"],
+  "include": ["*.ts", "helpers/**/*.ts", "types/**/*.ts", "../vitest.config.ts", "../src/*.d.ts"],
   "exclude": ["types/route-unregistered.type-test.ts"]
 }

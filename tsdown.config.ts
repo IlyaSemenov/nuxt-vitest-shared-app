@@ -8,6 +8,8 @@ export default defineConfig({
     "runtime/lifecycle": "src/runtime/lifecycle.ts",
   },
   format: "esm",
+  // Nuxt build modules, which the app's build provides through its `#build` alias.
+  external: [/^#build\//],
   dts: true,
   publint: true,
   attw: {
