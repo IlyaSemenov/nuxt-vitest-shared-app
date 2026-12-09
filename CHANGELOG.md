@@ -1,5 +1,11 @@
 # nuxt-vitest-shared-app
 
+## 0.6.0
+
+### Minor Changes
+
+- c443dff: Add `runRouteMiddleware()`, which runs route middleware for the route that a path resolves to without navigating and returns its result.
+
 ## 0.5.1
 
 ### Patch Changes
