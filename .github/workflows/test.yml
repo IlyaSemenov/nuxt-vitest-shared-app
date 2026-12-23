@@ -44,8 +44,8 @@ jobs:
       - name: Test package
         run: bun run test
 
-      - name: Test packed package with Nuxt
-        run: bun run test:consumer
+      - name: Test packed package
+        run: bun run test:package
 
   test:
     name: Test
@@ -79,5 +79,5 @@ jobs:
       - name: Test package
         run: bun run test
 
-      - name: Test packed package with Nuxt
-        run: bun run test:consumer
+      - name: Test packed package
+        run: bun run test:package

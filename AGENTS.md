@@ -88,6 +88,7 @@ Do not catalog files or restate information evident from their names and locatio
 
 - Test runtime behavior through fixture scenarios in `tests/fixtures/app/scenarios/<name>/`, run in a separate Vitest process by `runFixture` from `tests/*.test.ts`.
   A scenario may add `setup.ts`; environment variables documented in `tests/fixtures/app/testing/probe-plugin.ts` and `tests/fixtures/app/vitest.config.ts` select failure injection and pool settings.
+- Add a scenario to the package test only if it can pass on the sources and fail because of how the package is built, published, installed, resolved, or imported; npm-consumer's [guide to choosing what to test](https://github.com/IlyaSemenov/npm-consumer#choosing-what-to-test) lists such scenarios.
 - Fixture files run in name order within a scenario; number files by the order a scenario relies on.
 - Look up fixture test results with `run.test(name, file?)`; pass the file when several files share a test name.
 - Report values from fixture tests with `report()` and read them with `run.reports()`.
@@ -98,5 +99,5 @@ Do not catalog files or restate information evident from their names and locatio
 
 - Run the `types` script when public types or TypeScript configuration change.
 - Run the `test` script when behavior changes.
-- Run the `test:consumer` script when package exports, declarations, build output, or supported runtimes change; it installs the packed package into `tests/consumer/project`.
+- Run the `test:package` script when package exports, published files, declarations, dependencies, or supported versions change; it builds the package first.
 - Run the `build` script when package exports, declarations, or supported runtimes change.
